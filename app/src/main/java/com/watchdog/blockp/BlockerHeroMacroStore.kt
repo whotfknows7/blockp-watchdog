@@ -20,7 +20,7 @@ data class MacroStep(
     val delayMs: Long = 800L
 ) {
     fun describe(index: Int): String = when (type) {
-        MacroStepType.CLICK_TEXT -> "${index + 1}. Click text: "$textQuery""
+        MacroStepType.CLICK_TEXT -> "${index + 1}. Click text: \"$textQuery\""
         MacroStepType.TAP_PERCENT -> "${index + 1}. Tap (${xPercent.toInt()}%, ${yPercent.toInt()}%)"
         MacroStepType.SCROLL_DOWN -> "${index + 1}. Scroll Down"
         MacroStepType.SCROLL_UP -> "${index + 1}. Scroll Up"
