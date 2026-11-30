@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BlockP Watchdog</string>
+    <string name="accessibility_service_label">BlockP Watchdog Recovery</string>
+    <string name="accessibility_service_description">Monitors com.blocking.sites accessibility binder state, dismisses alerts, scans screen keywords (including split-screen and floating windows), and runs BlockerHero reset macros.</string>
+    <string name="notification_guard_label">BlockP Notification Guard</string>
+</resources>
