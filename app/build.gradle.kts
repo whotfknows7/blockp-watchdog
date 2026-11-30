@@ -11,12 +11,26 @@ android {
         applicationId = "com.watchdog.blockp"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        val runNum = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = runNum
+        versionName = "1.0.$runNum"
+    }
+
+    signingConfigs {
+        create("permanent") {
+            storeFile = file("watchdog.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "watchdog123"
+            keyAlias = System.getenv("KEY_ALIAS") ?: "watchdog"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "watchdog123"
+        }
     }
 
     buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("permanent")
+        }
         release {
+            signingConfig = signingConfigs.getByName("permanent")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
